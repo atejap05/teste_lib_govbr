@@ -1,9 +1,7 @@
 import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "/vite.svg";
-import "./App.css";
 import { DataTable } from "gov-br-react-ui";
 import { Header } from "gov-br-react-ui";
+import { Menu } from "gov-br-react-ui";
 
 const dados = [
   {
@@ -38,56 +36,92 @@ const colunas = [
 ];
 
 const App = () => {
-  const [count, setCount] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const menuItems = [
+    {
+      id: "home",
+      content: "Home",
+      icon: "home"
+    },
+    {
+      id: "sobre",
+      content: "Sobre",
+      icon: "info-circle"
+    },
+    {
+      id: "contato",
+      content: "Contato",
+      icon: "envelope"
+    }
+  ];
+
+  const handleMenuClick = (id: string) => {
+    console.log("Menu item clicked:", id);
+    // Aqui você pode adicionar navegação ou outras ações
+    setMenuOpen(false);
+  };
 
   return (
-    <div >
-      <Header size={"sm"} sticky={true} compact={false} title="Parcelamento e Transação Tributária" subtitle="Aplicação para acompanhamento e gerenciamento do parcelamento e transação tributária" menu={{
-        onClick: () => console.log("Menu Clicked")
-      }} headerLogo={{
-        logoSrc: "https://rfbgov.sharepoint.com/sites/Labin01/_api/siteiconmanager/getsitelogo?type=%271%27&hash=638163163922462743",
-        assinatura: "Laboratório de Inovação Tributária",
-        href: "https://rfbgov.sharepoint.com/sites/Labin01"
-      }} headerLinks={{
-        title: "Acesso Rápido",
-        options: [{
-          label: "Home",
-          url: "/"
-        }, {
-          label: "Sobre",
-          url: "/about"
-        }, {
-          label: "Contato",
-          url: "/contact"
-        }]
-      }} persona={{
-        src: "https://randomuser.me/api/portraits/men/75.jpg",
-        name: "Fulano de Tal da Silva",
-        description: "Auditor-Fiscal da RFB"
-      }} />
-      <div>
-        <a href="https://vitejs.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
+    <div className="w-full min-h-screen bg-white">
+      <Header 
+        size={"sm"} 
+        sticky={true} 
+        compact={false} 
+        title="Parcelamento e Transação Tributária" 
+        subtitle="Aplicação para acompanhamento e gerenciamento do parcelamento e transação tributária" 
+        menu={{
+          onClick: () => setMenuOpen(!menuOpen)
+        }} 
+        headerLogo={{
+          logoSrc: "https://rfbgov.sharepoint.com/sites/Labin01/_api/siteiconmanager/getsitelogo?type=%271%27&hash=638163163922462743",
+          assinatura: "Laboratório de Inovação Tributária",
+          href: "https://rfbgov.sharepoint.com/sites/Labin01"
+        }} 
+        headerLinks={{
+          title: "Acesso Rápido",
+          options: [{
+            label: "Home",
+            url: "/"
+          }, {
+            label: "Sobre",
+            url: "/about"
+          }, {
+            label: "Contato",
+            url: "/contact"
+          }]
+        }} 
+        persona={{
+          src: "https://randomuser.me/api/portraits/men/75.jpg",
+          name: "Fulano de Tal da Silva",
+          description: "Auditor-Fiscal da RFB"
+        }} 
+      />
 
-      <DataTable rows={dados} columns={colunas} title="Tabela GovBr Teste" />
+      <Menu
+        show={menuOpen}
+        mode="offcanvas"
+        density="normal"
+        items={menuItems}
+        onClick={handleMenuClick}
+        header={{
+          title: "Menu",
+          handleClose: () => setMenuOpen(false),
+          image: {
+            src: "https://rfbgov.sharepoint.com/sites/Labin01/_api/siteiconmanager/getsitelogo?type=%271%27&hash=638163163922462743",
+            className: "w-12 h-12"
+          }
+        }}
+        footer={{
+          info: {
+            content: "Laboratório de Inovação Tributária"
+          }
+        }}
+      />
 
-      <div className="card">
-        <button onClick={() => setCount(count => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      <main className="container mx-auto px-4 py-8">
+        <DataTable rows={dados} columns={colunas} title="Tabela GovBr Teste" />
+      </main>
     </div>
   );
 };
