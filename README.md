@@ -219,6 +219,127 @@ const App = () => {
 export default App;
 ```
 
+## 🧭 Navegação e Páginas
+
+Este template inclui um sistema de navegação simples baseado em estado React (sem biblioteca externa) e quatro páginas completas demonstrando os principais componentes:
+
+### Sistema de Navegação
+
+O projeto utiliza um sistema de roteamento simples implementado no `App.tsx`:
+
+```tsx
+const [currentPage, setCurrentPage] = useState<Page>('home');
+
+const handleNavigate = (page: Page) => {
+  setCurrentPage(page);
+};
+```
+
+A navegação é gerenciada através do componente `MainLayout`, que renderiza o `Header` e `Menu` e permite navegar entre as páginas através do menu lateral.
+
+### Páginas Disponíveis
+
+#### 🏠 Home Page (`src/components/pages/HomePage.tsx`)
+
+**Componentes demonstrados:**
+- `Card`, `CardHeader`, `CardContent`, `CardFooter` - Cards informativos com estatísticas
+- `Button` - Botões com diferentes variantes (primary, secondary, tertiary, success, warning, info)
+- `Alert` - Alertas informativos e de sucesso
+- `Divider` - Divisores visuais
+
+**Funcionalidades:**
+- 4 cards com estatísticas do sistema (usuários, transações, saldo)
+- Alertas de boas-vindas
+- Botões de ação rápida com ícones
+- Cards informativos sobre o sistema
+
+#### 📊 Dashboard Page (`src/components/pages/DashboardPage.tsx`)
+
+**Componentes demonstrados:**
+- `DataTable` - Tabelas de dados com paginação, ordenação e ações
+- `Tab` - Abas para alternar entre diferentes visualizações
+- `Tag`, `TagStatus`, `TagCount` - Tags para status e contadores
+- `Button` - Botões de ação (exportar, filtrar)
+
+**Funcionalidades:**
+- Tabela de usuários com 15 registros mockados
+- Tabela de transações financeiras com 18 registros
+- Alternância entre tabelas usando Tabs
+- Ações em lote nas tabelas (visualizar, editar, excluir, aprovar, rejeitar)
+- Tags de status coloridas (ativo/inativo, aprovado/pendente/rejeitado)
+- Contadores de resumo
+
+**Dados mockados:**
+- Usuários com informações completas (nome, email, CPF, telefone, cargo, status)
+- Transações financeiras (entrada/saída, valores, categorias, status)
+
+#### 📝 Form Page (`src/components/pages/FormPage.tsx`)
+
+**Componentes demonstrados:**
+- `Input` - Campos de texto (text, email, password) com validação visual
+- `Textarea` - Campo de texto multilinha com contador de caracteres
+- `Select` - Seletores simples e multi-seleção
+- `Checkbox`, `CheckboxGroup` - Caixas de seleção individuais e em grupo
+- `RadioGroup`, `RadioItem` - Botões de rádio
+- `Switch` - Interruptores
+- `DateTimePicker` - Seletor de data e hora
+- `Upload` - Upload de arquivos
+- `Button` - Botões de submit e reset
+- `Message` - Mensagens de feedback temporárias
+- `Modal`, `ModalBody`, `ModalFooter` - Modal de confirmação
+
+**Funcionalidades:**
+- Formulário completo de cadastro
+- Validação em tempo real com feedback visual
+- Campos condicionais e grupos de seleção
+- Modal de confirmação antes de enviar
+- Mensagens de sucesso/erro após envio
+- Reset de formulário
+
+#### 📧 Contact Page (`src/components/pages/ContactPage.tsx`)
+
+**Componentes demonstrados:**
+- `Input`, `Textarea` - Formulário de contato
+- `Button` - Botão de envio
+- `Alert` - Alertas de sucesso
+- `List`, `ListItem`, `ListItemIcon`, `ListItemText` - Lista de canais de atendimento
+- `Avatar` - Avatares da equipe de suporte
+- `Card` - Cards informativos
+
+**Funcionalidades:**
+- Formulário de contato simples
+- Lista de canais de atendimento (email, telefone, WhatsApp, horário)
+- Exibição da equipe de suporte com avatares
+- Informações de contato e FAQ
+
+### Estrutura de Arquivos
+
+```
+src/
+├── components/
+│   ├── layout/
+│   │   └── MainLayout.tsx          # Layout wrapper com Header e Menu
+│   └── pages/
+│       ├── HomePage.tsx             # Página inicial
+│       ├── DashboardPage.tsx        # Dashboard com tabelas
+│       ├── FormPage.tsx             # Formulários
+│       └── ContactPage.tsx          # Contato
+├── data/
+│   └── mockData.ts                  # Dados mockados (usuários, transações, estatísticas)
+├── App.tsx                          # Roteamento principal
+└── index.css
+```
+
+### Dados Mockados
+
+O arquivo `src/data/mockData.ts` contém:
+
+- **15 usuários** com informações completas
+- **18 transações financeiras** com diferentes status e tipos
+- **Estatísticas** calculadas automaticamente para os cards da Home
+
+Todos os dados são hard-coded e servem apenas para demonstração dos componentes.
+
 ## 🎨 Componentes Disponíveis
 
 A biblioteca `gov-br-react-ui` (v0.0.8-beta) oferece os seguintes componentes:
@@ -340,10 +461,19 @@ npm run lint
 meu-projeto/
 ├── public/
 ├── src/
-│   ├── components/     # Seus componentes
-│   ├── App.tsx        # Componente principal
-│   ├── main.tsx       # Ponto de entrada
-│   └── index.css      # Estilos globais
+│   ├── components/
+│   │   ├── layout/
+│   │   │   └── MainLayout.tsx      # Layout com Header e Menu
+│   │   └── pages/
+│   │       ├── HomePage.tsx         # Página inicial
+│   │       ├── DashboardPage.tsx    # Dashboard
+│   │       ├── FormPage.tsx         # Formulários
+│   │       └── ContactPage.tsx      # Contato
+│   ├── data/
+│   │   └── mockData.ts              # Dados mockados
+│   ├── App.tsx                      # Roteamento principal
+│   ├── main.tsx                     # Ponto de entrada
+│   └── index.css                    # Estilos globais
 ├── index.html
 ├── package.json
 ├── tsconfig.json
