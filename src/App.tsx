@@ -42,17 +42,22 @@ const App = () => {
     {
       id: "home",
       content: "Home",
-      icon: "home"
+      icon: "fa-home"
+    },
+    {
+      id: "dashboard",
+      content: "Dashboard",
+      icon: "fa-chart-line"
     },
     {
       id: "sobre",
       content: "Sobre",
-      icon: "info-circle"
+      icon: "fa-info-circle"
     },
     {
       id: "contato",
       content: "Contato",
-      icon: "envelope"
+      icon: "fa-envelope"
     }
   ];
 
@@ -64,20 +69,20 @@ const App = () => {
 
   return (
     <div className="w-full min-h-screen bg-white">
-      <Header 
-        size={"sm"} 
-        sticky={true} 
-        compact={false} 
-        title="Parcelamento e Transação Tributária" 
-        subtitle="Aplicação para acompanhamento e gerenciamento do parcelamento e transação tributária" 
+      <Header
+        size={"sm"}
+        sticky={true}
+        compact={false}
+        title="Parcelamento e Transação Tributária"
+        subtitle="Aplicação para acompanhamento e gerenciamento do parcelamento e transação tributária"
         menu={{
           onClick: () => setMenuOpen(!menuOpen)
-        }} 
+        }}
         headerLogo={{
           logoSrc: "https://rfbgov.sharepoint.com/sites/Labin01/_api/siteiconmanager/getsitelogo?type=%271%27&hash=638163163922462743",
           assinatura: "Laboratório de Inovação Tributária",
           href: "https://rfbgov.sharepoint.com/sites/Labin01"
-        }} 
+        }}
         headerLinks={{
           title: "Acesso Rápido",
           options: [{
@@ -90,26 +95,27 @@ const App = () => {
             label: "Contato",
             url: "/contact"
           }]
-        }} 
+        }}
         persona={{
           src: "https://randomuser.me/api/portraits/men/75.jpg",
           name: "Fulano de Tal da Silva",
           description: "Auditor-Fiscal da RFB"
-        }} 
+        }}
       />
 
       <Menu
         show={menuOpen}
         mode="offcanvas"
-        density="normal"
+        density="large"
         items={menuItems}
         onClick={handleMenuClick}
         header={{
           title: "Menu",
+
           handleClose: () => setMenuOpen(false),
           image: {
             src: "https://rfbgov.sharepoint.com/sites/Labin01/_api/siteiconmanager/getsitelogo?type=%271%27&hash=638163163922462743",
-            className: "w-12 h-12"
+            className: "w-10 h-10"
           }
         }}
         footer={{
