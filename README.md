@@ -12,7 +12,7 @@ Este projeto demonstra a integração e configuração correta da biblioteca `go
 - **TypeScript** 5.5.3
 - **Vite** 5.4.8
 - **TailwindCSS** 4.1.18
-- **gov-br-react-ui** 0.0.8-beta
+- **gov-br-react-ui** 1.0.0
 - **FontAwesome** 7.1.0
 
 ## ⚙️ Pré-requisitos
@@ -342,7 +342,7 @@ Todos os dados são hard-coded e servem apenas para demonstração dos component
 
 ## 🎨 Componentes Disponíveis
 
-A biblioteca `gov-br-react-ui` (v0.0.8-beta) oferece os seguintes componentes:
+A biblioteca `gov-br-react-ui` (v1.0.0) oferece os seguintes componentes:
 
 ### Navegação
 - `Header` - Cabeçalho da aplicação
@@ -410,9 +410,15 @@ A biblioteca `gov-br-react-ui` (v0.0.8-beta) oferece os seguintes componentes:
 
 ### 3. Avisos de dependências deprecated
 
-**Aviso:** `@fortawesome/react-fontawesome@0.2.x is deprecated`
+**Status:** Na versão 1.0.0, verifique se o aviso de `@fortawesome/react-fontawesome@0.2.x is deprecated` ainda persiste. Se sim, pode ser necessário aguardar atualização futura da biblioteca.
 
-**Solução:** Este aviso vem da biblioteca `gov-br-react-ui`. Não afeta o funcionamento, mas os mantenedores da biblioteca devem atualizar para a versão 3.x do FontAwesome React.
+### 4. Componente Upload
+
+**Status:** Na versão 1.0.0, o componente Upload deve ter sido corrigido. Se ainda apresentar problemas de loop infinito, consulte o [RelatorioInsights.md](./RelatorioInsights.md) para workarounds.
+
+### 5. Componente Checkbox
+
+**Status:** Na versão 1.0.0, o componente Checkbox deve ter sido corrigido. Se ainda apresentar warnings sobre `checked` e `defaultChecked`, consulte o [RelatorioInsights.md](./RelatorioInsights.md) para detalhes.
 
 ## 🔍 Compatibilidade de Versões
 
@@ -425,7 +431,7 @@ A biblioteca `gov-br-react-ui` (v0.0.8-beta) oferece os seguintes componentes:
 | TypeScript | 5.5.3 | ✅ Compatível |
 | Vite | 5.4.8 | ✅ Compatível |
 | TailwindCSS | 4.1.18 | ✅ Compatível |
-| gov-br-react-ui | 0.0.8-beta | ✅ Compatível |
+| gov-br-react-ui | 1.0.0 | ✅ Compatível |
 | FontAwesome Core | 7.1.0 | ✅ Compatível |
 | FontAwesome Icons | 7.1.0 | ✅ Compatível |
 

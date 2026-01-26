@@ -5,7 +5,7 @@ const HomePage = () => {
   return (
     <div className="space-y-6">
       {/* Alertas de boas-vindas */}
-      <div className="space-y-4">
+      <div className="space-y-4 space-x-1">
         <Alert
           text="Bem-vindo ao sistema de Parcelamento e Transação Tributária!"
           status="info"

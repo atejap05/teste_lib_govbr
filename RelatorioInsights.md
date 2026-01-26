@@ -1,9 +1,36 @@
 # Relatório de Insights e Sugestões de Melhorias
 
-## Biblioteca: gov-br-react-ui (v0.0.8-beta)
+## Biblioteca: gov-br-react-ui
 
+**Versão Analisada:** v0.0.8-beta → **Atualizada para:** v1.0.0  
 **Data:** Janeiro 2026  
 **Contexto:** Análise realizada durante a implementação de um template de aplicação React utilizando a biblioteca gov-br-react-ui com TailwindCSS e Vite.
+
+---
+
+## 📢 Atualização para v1.0.0
+
+**Status da Atualização:** Em teste
+
+O template foi atualizado para utilizar a versão **1.0.0** (primeira versão estável) da biblioteca `gov-br-react-ui`. 
+
+### Testes em Andamento
+
+- ✅ **Package.json atualizado** para `gov-br-react-ui@^1.0.0`
+- 🔄 **Componente Upload reabilitado** - Testando se o problema de loop infinito foi corrigido
+- 🔄 **Componente Checkbox** - Verificando se o conflito `checked/defaultChecked` foi resolvido
+- 🔄 **Ícones** - Verificando se o tratamento de prefixo `fa-` foi melhorado
+- 🔄 **Dependências** - Verificando se peer dependencies foram adicionadas
+
+### Próximos Passos
+
+1. Executar `npm install` para atualizar as dependências
+2. Testar o componente Upload em ambiente de desenvolvimento
+3. Verificar console por warnings do Checkbox
+4. Validar funcionamento geral dos componentes
+5. Atualizar este relatório com os resultados dos testes
+
+---
 
 ---
 

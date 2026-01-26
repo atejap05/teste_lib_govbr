@@ -387,21 +387,14 @@ const FormPage = () => {
 
         <Divider orientation="horizontal" size="md" />
 
-        {/* Upload - Temporariamente desabilitado devido a problema de loop infinito na biblioteca */}
-        {/* <Upload
+        {/* Upload - Testando se foi corrigido na versão 1.0.0 */}
+        <Upload
           label="Anexar Documentos"
           placeholder="Arraste arquivos aqui ou clique para selecionar"
           helperText="Formatos aceitos: PDF, DOC, DOCX (máx. 10MB)"
           multiple={true}
           onChange={handleUploadChange}
-        /> */}
-        
-        <div className="p-4 border-2 border-dashed border-gray-300 rounded-lg">
-          <p className="text-gray-600 text-sm">
-            <i className="fas fa-upload mr-2"></i>
-            Upload de arquivos temporariamente desabilitado
-          </p>
-        </div>
+        />
 
         <Divider orientation="horizontal" size="md" />
 
